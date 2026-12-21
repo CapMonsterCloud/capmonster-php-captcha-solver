@@ -1,17 +1,20 @@
 <?php
 
-// Usage: CAPMONSTER_API_KEY=... php examples/heytap.php
-require __DIR__ . '/../vendor/autoload.php';
+require 'vendor/autoload.php';
 
 use CapMonsterCloud\CapMonsterClient;
 use CapMonsterCloud\ClientOptions;
 use CapMonsterCloud\Requests\HeyTapCustomTaskRequest;
 
-$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY') ?: 'YOUR_API_KEY'));
+// The API key is read from the CAPMONSTER_API_KEY environment variable
+$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY')));
 
-$solution = $client->solve(new HeyTapCustomTaskRequest(
-    'https://example.com/',
+$request = new HeyTapCustomTaskRequest(
+    'https://yourwebsite.com/page-with-heytap',
     'your-website-key',
-    apiServer: 'api.example.com',
-));
+    apiServer: 'captcha-sec.heytapmobi.com',
+    userAgent: 'userAgentPlaceholder',
+);
+
+$solution = $client->solve($request);
 print_r($solution);

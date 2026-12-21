@@ -1,7 +1,6 @@
 <?php
 
-// Usage: CAPMONSTER_API_KEY=... php examples/imperva.php
-require __DIR__ . '/../vendor/autoload.php';
+require 'vendor/autoload.php';
 
 use CapMonsterCloud\CapMonsterClient;
 use CapMonsterCloud\ClientOptions;
@@ -9,16 +8,18 @@ use CapMonsterCloud\ProxyInfo;
 use CapMonsterCloud\ProxyType;
 use CapMonsterCloud\Requests\ImpervaCustomTaskRequest;
 
-$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY') ?: 'YOUR_API_KEY'));
+// The API key is read from the CAPMONSTER_API_KEY environment variable
+$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY')));
 
-$proxy = new ProxyInfo(ProxyType::Http, '203.0.113.10', 8080, 'login', 'password'); // replace with your proxy
+// Imperva (Incapsula) can only be solved with your own proxy
+$proxy = new ProxyInfo(ProxyType::Http, '123.45.67.89', 8080, 'username', 'password');
 
-$solution = $client->solve(new ImpervaCustomTaskRequest(
-    'https://example.com/login',
-    incapsulaScriptUrl: '_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3',
-    incapsulaCookies: 'incap_ses_1166_2930313=br7iX33ZNCtf3HlpEXcuEDzz72cAAAAA0suDnBGrq/iA0J4oERYzjQ==; visid_incap_2930313=P3hgPVm9S8Oond1L0sXhZqfK72cAAAAAQUIPAAAAAABoMSY9xZ34RvRseJRiY6s+;',
-    proxy: $proxy,
-    reese84UrlEndpoint: 'Built-with-the-For-hopence-Hurleysurfecting-the-',
-    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
-));
+$request = new ImpervaCustomTaskRequest(
+    'https://yourwebsite.com/page-with-imperva',
+    '_Incapsula_Resource?SWJIYLWA=1234567890abcdef1234567890abcdef',
+    'incap_ses_1234_5678901=testSessionValue1234567890abcdef==; visid_incap_5678901=testVisitorValue1234567890abcdef==;',
+    $proxy,
+);
+
+$solution = $client->solve($request);
 print_r($solution);

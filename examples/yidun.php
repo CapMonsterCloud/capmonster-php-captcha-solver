@@ -1,13 +1,37 @@
 <?php
 
-// Usage: CAPMONSTER_API_KEY=... php examples/yidun.php
-require __DIR__ . '/../vendor/autoload.php';
+require 'vendor/autoload.php';
 
 use CapMonsterCloud\CapMonsterClient;
 use CapMonsterCloud\ClientOptions;
+// Import ProxyInfo and ProxyType if you plan to use your own proxy
+use CapMonsterCloud\ProxyInfo;
+use CapMonsterCloud\ProxyType;
 use CapMonsterCloud\Requests\YidunRequest;
 
-$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY') ?: 'YOUR_API_KEY'));
+// The API key is read from the CAPMONSTER_API_KEY environment variable
+$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY')));
 
-$solution = $client->solve(new YidunRequest('https://example.com/', '6cw0f0485d5d46auacf9b735d20218a5'));
+// Basic example without a proxy
+// CapMonster Cloud uses its own proxies automatically
+$request = new YidunRequest(
+    'https://yourwebsite.com/page-with-yidun',
+    'your-website-key',
+    userAgent: 'userAgentPlaceholder',
+);
+
+// Example with your own proxy
+// Uncomment this block if you want to use your own proxy
+/*
+$proxy = new ProxyInfo(ProxyType::Http, '123.45.67.89', 8080, 'username', 'password');
+
+$request = new YidunRequest(
+    'https://yourwebsite.com/page-with-yidun',
+    'your-website-key',
+    proxy: $proxy,
+    userAgent: 'userAgentPlaceholder',
+);
+*/
+
+$solution = $client->solve($request);
 print_r($solution);

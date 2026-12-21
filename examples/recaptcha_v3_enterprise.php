@@ -1,18 +1,21 @@
 <?php
 
-// Usage: CAPMONSTER_API_KEY=... php examples/recaptcha_v3_enterprise.php
-require __DIR__ . '/../vendor/autoload.php';
+require 'vendor/autoload.php';
 
 use CapMonsterCloud\CapMonsterClient;
 use CapMonsterCloud\ClientOptions;
 use CapMonsterCloud\Requests\RecaptchaV3EnterpriseRequest;
 
-$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY') ?: 'YOUR_API_KEY'));
+// The API key is read from the CAPMONSTER_API_KEY environment variable
+$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY')));
 
-$solution = $client->solve(new RecaptchaV3EnterpriseRequest(
-    'https://lessons.zennolab.com/captchas/recaptcha/v3.php?level=beta',
-    '6Le0xVgUAAAAAIt20XEB4rVhYOODgTl00d8juDob',
-    minScore: 0.9,
-    pageAction: 'submit',
-));
+// Proxies are not used for RecaptchaV3EnterpriseRequest
+$request = new RecaptchaV3EnterpriseRequest(
+    'https://yourwebsite.com/page-with-recaptcha',
+    'your-website-key',
+    minScore: 0.7,
+    pageAction: 'your-page-action',
+);
+
+$solution = $client->solve($request);
 print_r($solution);

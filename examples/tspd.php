@@ -1,7 +1,6 @@
 <?php
 
-// Usage: CAPMONSTER_API_KEY=... php examples/tspd.php
-require __DIR__ . '/../vendor/autoload.php';
+require 'vendor/autoload.php';
 
 use CapMonsterCloud\CapMonsterClient;
 use CapMonsterCloud\ClientOptions;
@@ -9,15 +8,19 @@ use CapMonsterCloud\ProxyInfo;
 use CapMonsterCloud\ProxyType;
 use CapMonsterCloud\Requests\TspdCustomTaskRequest;
 
-$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY') ?: 'YOUR_API_KEY'));
+// The API key is read from the CAPMONSTER_API_KEY environment variable
+$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY')));
 
-$proxy = new ProxyInfo(ProxyType::Http, '203.0.113.10', 8080, 'login', 'password'); // replace with your proxy
+// TSPD can only be solved with your own proxy
+$proxy = new ProxyInfo(ProxyType::Http, '123.45.67.89', 8080, 'username', 'password');
 
-$solution = $client->solve(new TspdCustomTaskRequest(
-    'https://example.com/',
-    tspdCookie: 'TS386a400d029=08267010245; TS386a400d078=08267dbb3b0c',
-    htmlPageBase64: 'PCFET0NUWVBFIGh0bWw+PC9odG1sPg==', // the whole TSPD challenge page in base64
-    proxy: $proxy,
-    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
-));
+$request = new TspdCustomTaskRequest(
+    'https://yourwebsite.com/page-with-tspd',
+    'TS386a400d029=08...010245; TS386a400d029=08...01a06e; TS386a400d078=08...dbb3b0c; TSd2153684027=08...1944',
+    'your_html_page_base64',
+    $proxy,
+    'userAgentPlaceholder',
+);
+
+$solution = $client->solve($request);
 print_r($solution);

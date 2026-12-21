@@ -1,17 +1,20 @@
 <?php
 
-// Usage: CAPMONSTER_API_KEY=... php examples/arcaptcha.php
-require __DIR__ . '/../vendor/autoload.php';
+require 'vendor/autoload.php';
 
 use CapMonsterCloud\CapMonsterClient;
 use CapMonsterCloud\ClientOptions;
 use CapMonsterCloud\Requests\ArCaptchaRequest;
 
-$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY') ?: 'YOUR_API_KEY'));
+// The API key is read from the CAPMONSTER_API_KEY environment variable
+$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY')));
 
-$solution = $client->solve(new ArCaptchaRequest(
-    'https://example.com/',
+$request = new ArCaptchaRequest(
+    'https://yourwebsite.com/page-with-arcaptcha',
     'your-website-key',
     isInvisible: false,
-));
+    userAgent: 'userAgentPlaceholder',
+);
+
+$solution = $client->solve($request);
 print_r($solution);

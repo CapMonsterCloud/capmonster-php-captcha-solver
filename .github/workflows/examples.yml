@@ -1,0 +1,31 @@
+name: Examples check
+
+on:
+  pull_request:
+    paths:
+      - 'examples/**'
+      - '.github/scripts/check_examples.php'
+      - '.github/workflows/examples.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'examples/**'
+      - '.github/scripts/check_examples.php'
+      - '.github/workflows/examples.yml'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: curl, json
+          coverage: none
+      - uses: ramsey/composer-install@v3
+      - name: Lint examples
+        run: find examples -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+      - name: Check manifest and build every example's request against the SDK
+        run: php .github/scripts/check_examples.php

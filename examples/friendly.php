@@ -1,18 +1,39 @@
 <?php
 
-// Usage: CAPMONSTER_API_KEY=... php examples/friendly.php
-require __DIR__ . '/../vendor/autoload.php';
+require 'vendor/autoload.php';
 
 use CapMonsterCloud\CapMonsterClient;
 use CapMonsterCloud\ClientOptions;
+// Import ProxyInfo and ProxyType if you plan to use your own proxy
+use CapMonsterCloud\ProxyInfo;
+use CapMonsterCloud\ProxyType;
 use CapMonsterCloud\Requests\FriendlyCustomTaskRequest;
 
-$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY') ?: 'YOUR_API_KEY'));
+// The API key is read from the CAPMONSTER_API_KEY environment variable
+$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY')));
 
-$solution = $client->solve(new FriendlyCustomTaskRequest(
-    'https://www.example.com',
-    'FCMSITEKEY000000000000000000000000000000',
-    apiGetLib: 'https://cdn.jsdelivr.net/npm/friendly-challenge@0.9.18/widget.module.min.js',
-    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
-));
+// Basic example without a proxy
+// CapMonster Cloud uses its own proxies automatically
+$request = new FriendlyCustomTaskRequest(
+    'https://yourwebsite.com/page-with-friendly-captcha',
+    'your-website-key',
+    'your-api-get-lib-url',
+    userAgent: 'userAgentPlaceholder',
+);
+
+// Example with your own proxy
+// Uncomment this block if you want to use your own proxy
+/*
+$proxy = new ProxyInfo(ProxyType::Http, '123.45.67.89', 8080, 'username', 'password');
+
+$request = new FriendlyCustomTaskRequest(
+    'https://yourwebsite.com/page-with-friendly-captcha',
+    'your-website-key',
+    'your-api-get-lib-url',
+    proxy: $proxy,
+    userAgent: 'userAgentPlaceholder',
+);
+*/
+
+$solution = $client->solve($request);
 print_r($solution);
