@@ -1,16 +1,35 @@
 <?php
 
-// Usage: CAPMONSTER_API_KEY=... php examples/recaptcha_v2.php
-require __DIR__ . '/../vendor/autoload.php';
+require 'vendor/autoload.php';
 
 use CapMonsterCloud\CapMonsterClient;
 use CapMonsterCloud\ClientOptions;
+// Import ProxyInfo and ProxyType if you plan to use your own proxy
+use CapMonsterCloud\ProxyInfo;
+use CapMonsterCloud\ProxyType;
 use CapMonsterCloud\Requests\RecaptchaV2Request;
 
-$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY') ?: 'YOUR_API_KEY'));
+// The API key is read from the CAPMONSTER_API_KEY environment variable
+$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY')));
 
-$solution = $client->solve(new RecaptchaV2Request(
-    'https://lessons.zennolab.com/captchas/recaptcha/v2_simple.php?level=high',
-    '6Lcg7CMUAAAAANphynKgn9YAgA4tQ2KI_iqRyTwd',
-));
+// Basic example without a proxy
+// CapMonster Cloud uses its own proxies automatically
+$request = new RecaptchaV2Request(
+    'https://yourwebsite.com/page-with-recaptcha',
+    'your-website-key',
+);
+
+// Example with your own proxy
+// Uncomment this block if you want to use your own proxy
+/*
+$proxy = new ProxyInfo(ProxyType::Http, '123.45.67.89', 8080, 'username', 'password');
+
+$request = new RecaptchaV2Request(
+    'https://yourwebsite.com/page-with-recaptcha',
+    'your-website-key',
+    proxy: $proxy,
+);
+*/
+
+$solution = $client->solve($request);
 print_r($solution);

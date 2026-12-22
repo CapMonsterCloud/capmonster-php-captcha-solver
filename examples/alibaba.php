@@ -1,19 +1,39 @@
 <?php
 
-// Usage: CAPMONSTER_API_KEY=... php examples/alibaba.php
-require __DIR__ . '/../vendor/autoload.php';
+require 'vendor/autoload.php';
 
 use CapMonsterCloud\CapMonsterClient;
 use CapMonsterCloud\ClientOptions;
+// Import ProxyInfo and ProxyType if you plan to use your own proxy
+use CapMonsterCloud\ProxyInfo;
+use CapMonsterCloud\ProxyType;
 use CapMonsterCloud\Requests\AlibabaCustomTaskRequest;
 
-$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY') ?: 'YOUR_API_KEY'));
+// The API key is read from the CAPMONSTER_API_KEY environment variable
+$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY')));
 
-$solution = $client->solve(new AlibabaCustomTaskRequest(
-    'https://www.example.com',
-    sceneId: '1ww7426c',
-    prefix: 'dlw3kug',
-    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
-    apiGetLib: 'https://o.example.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js?t=2041',
-));
+// Basic example without a proxy
+// CapMonster Cloud uses its own proxies automatically
+$request = new AlibabaCustomTaskRequest(
+    'https://yourwebsite.com/page-with-alibaba',
+    'your-scene-id',
+    'your-prefix',
+    userAgent: 'userAgentPlaceholder',
+);
+
+// Example with your own proxy
+// Uncomment this block if you want to use your own proxy
+/*
+$proxy = new ProxyInfo(ProxyType::Http, '123.45.67.89', 8080, 'username', 'password');
+
+$request = new AlibabaCustomTaskRequest(
+    'https://yourwebsite.com/page-with-alibaba',
+    'your-scene-id',
+    'your-prefix',
+    proxy: $proxy,
+    userAgent: 'userAgentPlaceholder',
+);
+*/
+
+$solution = $client->solve($request);
 print_r($solution);

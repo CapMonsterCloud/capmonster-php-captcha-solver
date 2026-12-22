@@ -1,7 +1,6 @@
 <?php
 
-// Usage: CAPMONSTER_API_KEY=... php examples/hunt.php
-require __DIR__ . '/../vendor/autoload.php';
+require 'vendor/autoload.php';
 
 use CapMonsterCloud\CapMonsterClient;
 use CapMonsterCloud\ClientOptions;
@@ -9,14 +8,18 @@ use CapMonsterCloud\ProxyInfo;
 use CapMonsterCloud\ProxyType;
 use CapMonsterCloud\Requests\HuntCustomTaskRequest;
 
-$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY') ?: 'YOUR_API_KEY'));
+// The API key is read from the CAPMONSTER_API_KEY environment variable
+$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY')));
 
-$proxy = new ProxyInfo(ProxyType::Http, '203.0.113.10', 8080, 'login', 'password'); // replace with your proxy
+// HUNT can only be solved with your own proxy
+$proxy = new ProxyInfo(ProxyType::Http, '123.45.67.89', 8080, 'username', 'password');
 
-$solution = $client->solve(HuntCustomTaskRequest::fingerprint(
-    'https://example.com/',
-    'https://example.com/hd-api/external/apps/a2157wab1045d68672a63557e0n2a77edbfd15ea/api.js',
+$request = HuntCustomTaskRequest::fingerprint(
+    'https://yourwebsite.com/page-with-hunt',
+    'https://example.com/hd-api/external/apps/<app-hash>/api.js',
     $proxy,
-    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
-));
+    'userAgentPlaceholder',
+);
+
+$solution = $client->solve($request);
 print_r($solution);

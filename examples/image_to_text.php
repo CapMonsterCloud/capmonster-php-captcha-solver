@@ -1,19 +1,27 @@
 <?php
 
-// Usage: CAPMONSTER_API_KEY=... php examples/image_to_text.php [image file, default examples/images/sample.jpg]
-require __DIR__ . '/../vendor/autoload.php';
+require 'vendor/autoload.php';
 
 use CapMonsterCloud\CapMonsterClient;
 use CapMonsterCloud\ClientOptions;
 use CapMonsterCloud\Requests\ImageToTextRequest;
+// Import TextModule if you need a specific module
 use CapMonsterCloud\Requests\TextModule;
 
-$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY') ?: 'YOUR_API_KEY'));
+// The API key is read from the CAPMONSTER_API_KEY environment variable
+$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY')));
 
-$solution = $client->solve(ImageToTextRequest::fromFile(
-    $argv[1] ?? __DIR__ . '/images/sample.jpg',
-    capMonsterModule: TextModule::UNIVERSAL,
-    recognizingThreshold: 50,
+// Proxies are not used for ImageToTextRequest
+$request = new ImageToTextRequest(
+    'your_image_base64',
+
+    // Add optional parameters if needed
+    capMonsterModule: TextModule::YANDEX,
+    recognizingThreshold: 80,
     case: true,
-));
+    numeric: false,
+    math: false,
+);
+
+$solution = $client->solve($request);
 print_r($solution);

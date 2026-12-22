@@ -1,7 +1,6 @@
 <?php
 
-// Usage: CAPMONSTER_API_KEY=... php examples/proton.php
-require __DIR__ . '/../vendor/autoload.php';
+require 'vendor/autoload.php';
 
 use CapMonsterCloud\CapMonsterClient;
 use CapMonsterCloud\ClientOptions;
@@ -9,14 +8,19 @@ use CapMonsterCloud\ProxyInfo;
 use CapMonsterCloud\ProxyType;
 use CapMonsterCloud\Requests\ProtonCustomTaskRequest;
 
-$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY') ?: 'YOUR_API_KEY'));
+// The API key is read from the CAPMONSTER_API_KEY environment variable
+$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY')));
 
-$proxy = new ProxyInfo(ProxyType::Http, '203.0.113.10', 8080, 'login', 'password'); // replace with your proxy
+// Proton Captcha can only be solved with your own proxy
+$proxy = new ProxyInfo(ProxyType::Http, '123.45.67.89', 8080, 'username', 'password');
 
-$solution = $client->solve(new ProtonCustomTaskRequest(
-    'https://example.com/',
+$request = new ProtonCustomTaskRequest(
+    'https://yourwebsite.com/page-with-proton',
     humanVerificationToken: 'your-verification-token',
     pageAction: ProtonCustomTaskRequest::ACTION_LOGIN,
     proxy: $proxy,
-));
+    userAgent: 'userAgentPlaceholder',
+);
+
+$solution = $client->solve($request);
 print_r($solution);

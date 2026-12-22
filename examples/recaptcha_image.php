@@ -1,20 +1,23 @@
 <?php
 
-// Usage: CAPMONSTER_API_KEY=... php examples/recaptcha_image.php
-require __DIR__ . '/../vendor/autoload.php';
+require 'vendor/autoload.php';
 
 use CapMonsterCloud\CapMonsterClient;
 use CapMonsterCloud\ClientOptions;
 use CapMonsterCloud\Requests\RecaptchaComplexImageTaskRequest;
 use CapMonsterCloud\Requests\RecaptchaGrid;
 
-$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY') ?: 'YOUR_API_KEY'));
+// The API key is read from the CAPMONSTER_API_KEY environment variable
+$client = new CapMonsterClient(new ClientOptions(getenv('CAPMONSTER_API_KEY')));
 
-$solution = $client->solve(new RecaptchaComplexImageTaskRequest(
+// Proxies are not used for RecaptchaComplexImageTaskRequest
+// Replace with your own values
+$request = new RecaptchaComplexImageTaskRequest(
     RecaptchaGrid::Grid3x3,
-    task: 'Click on traffic lights',
-    taskDefinition: '/m/015qff',
-    imageUrls: ['https://i.postimg.cc/yYjg75Kv/payloadtraffic.jpg'],
-    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
-));
+    task: 'Select all squares with mountains or hills',
+    imageUrls: ['your-image-url'],
+    websiteUrl: 'https://yourwebsite.com/page-with-recaptcha',
+);
+
+$solution = $client->solve($request);
 print_r($solution);
