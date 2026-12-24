@@ -12,7 +12,9 @@ use CapMonsterCloud\GetResultTimeouts;
  * The module is chosen by `task` (`metadata.Task`). Modules documented today, with their answer kind:
  * `shein` (click coordinates), `MathSum` (text), `dli` (text), `bls_3x3` (grid, needs `taskArgument`), `baidu`,
  * `oocl_rotate_new`, `oocl_rotate_double_new`, `betpunch_3x3_rotate` (rotation angles),
- * `portugal_text_find_icon` (needs `taskArgument`), `bills_audio` (audio, `payloadType = PAYLOAD_AUDIO`).
+ * `portugal_text_find_icon` (needs `taskArgument`), `bills_audio` (audio, `payloadType = PAYLOAD_AUDIO`),
+ * `poizon_3x2` (3x2 grid with a word; exactly seven images: the word image, then grid cells 1-6 with the empty
+ * cell included; the answer is `answer` with the number of the matching cell, `NumericArray`).
  * Most modules take exactly one image.
  */
 final class RecognitionComplexImageTaskRequest extends AbstractRequest
