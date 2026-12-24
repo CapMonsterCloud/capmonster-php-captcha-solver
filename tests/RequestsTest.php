@@ -75,6 +75,12 @@ final class RequestsTest extends TestCase
             ['type' => 'ComplexImageTask', 'class' => 'recognition', 'imagesBase64' => ['QUJD'],
                 'metadata' => ['Task' => 'bills_audio', 'TaskArgument' => '123', 'PayloadType' => 'Audio']],
         ];
+        yield 'recognition poizon_3x2' => [
+            new Requests\RecognitionComplexImageTaskRequest(['QUJD', 'QUJD', 'QUJD', 'QUJD', 'QUJD', 'QUJD', 'QUJD'], 'poizon_3x2'),
+            ['type' => 'ComplexImageTask', 'class' => 'recognition',
+                'imagesBase64' => ['QUJD', 'QUJD', 'QUJD', 'QUJD', 'QUJD', 'QUJD', 'QUJD'],
+                'metadata' => ['Task' => 'poizon_3x2']],
+        ];
         yield 'image to text' => [
             new Requests\ImageToTextRequest('QUJD', TextModule::UNIVERSAL, 70, true, true, false),
             ['type' => 'ImageToTextTask', 'body' => 'QUJD', 'capMonsterModule' => 'universal', 'recognizingThreshold' => 70,

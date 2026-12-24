@@ -3,6 +3,11 @@
 All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [2.1.3]
+
+### Added
+- Documented the `poizon_3x2` ComplexImageTask recognition module.
+
 ## [2.1.2]
 
 ### Changed
