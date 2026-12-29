@@ -31,6 +31,7 @@ final class TurnstileRequest extends AbstractRequest
         public readonly ?string $pageData = null,
         public readonly ?string $apiJsUrl = null,
         public readonly ?string $htmlPageBase64 = null,
+        public readonly ?string $chlOptScript = null,
     ) {
     }
 
@@ -60,6 +61,8 @@ final class TurnstileRequest extends AbstractRequest
      * @param string      $data       The `cData` parameter.
      * @param string      $pageData   The `chlPageData` parameter.
      * @param string|null $apiJsUrl   Link to the captcha script.
+     * @param string|null $chlOptScript Base64 of the `<script>` tag (with its content) that sets `window._cf_chl_opt`
+     *                                  on the Challenge page. If omitted, the task is solved by `pageAction`, `data` and `pageData`.
      */
     public static function challengeToken(
         string $websiteUrl,
@@ -70,8 +73,9 @@ final class TurnstileRequest extends AbstractRequest
         string $pageData,
         ?ProxyInfo $proxy = null,
         ?string $apiJsUrl = null,
+        ?string $chlOptScript = null,
     ): self {
-        return new self($websiteUrl, $websiteKey, 'token', $proxy, $userAgent, $pageAction, $data, $pageData, $apiJsUrl);
+        return new self($websiteUrl, $websiteKey, 'token', $proxy, $userAgent, $pageAction, $data, $pageData, $apiJsUrl, chlOptScript: $chlOptScript);
     }
 
     /**
@@ -140,6 +144,7 @@ final class TurnstileRequest extends AbstractRequest
             'pageData' => $this->pageData,
             'apiJsUrl' => $this->apiJsUrl,
             'htmlPageBase64' => $this->htmlPageBase64,
+            'chlOptScript' => $this->chlOptScript,
         ] + self::proxyFields($this->proxy);
     }
 }

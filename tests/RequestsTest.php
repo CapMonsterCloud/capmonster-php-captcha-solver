@@ -114,6 +114,11 @@ final class RequestsTest extends TestCase
             ['type' => 'TurnstileTask', 'websiteURL' => $u, 'websiteKey' => '0xKEY', 'cloudflareTaskType' => 'token',
                 'pageAction' => 'managed', 'userAgent' => 'UA', 'data' => 'cdata', 'pageData' => 'pdata', 'apiJsUrl' => 'https://x/api.js'],
         ];
+        yield 'turnstile challenge token with chlOptScript' => [
+            Requests\TurnstileRequest::challengeToken($u, '0xKEY', 'managed', 'UA', 'cdata', 'pdata', chlOptScript: 'BASE64'),
+            ['type' => 'TurnstileTask', 'websiteURL' => $u, 'websiteKey' => '0xKEY', 'cloudflareTaskType' => 'token',
+                'pageAction' => 'managed', 'userAgent' => 'UA', 'data' => 'cdata', 'pageData' => 'pdata', 'chlOptScript' => 'BASE64'],
+        ];
         yield 'turnstile cf_clearance' => [
             Requests\TurnstileRequest::challengeCookie($u, 'xxxxxx', 'SFRNTA==', 'UA', self::proxy()),
             ['type' => 'TurnstileTask', 'websiteURL' => $u, 'websiteKey' => 'xxxxxx', 'cloudflareTaskType' => 'cf_clearance',

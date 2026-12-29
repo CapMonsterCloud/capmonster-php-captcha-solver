@@ -21,6 +21,8 @@ $request = TurnstileRequest::challengeToken(
     userAgent: 'userAgentPlaceholder',
     data: 'your-data',
     pageData: 'your-page-data',
+    // Optional: base64 of the <script> tag that sets window._cf_chl_opt
+    chlOptScript: 'base64-of-script-tag',
 );
 
 // Example with your own proxy
@@ -35,6 +37,8 @@ $request = TurnstileRequest::challengeToken(
     userAgent: 'userAgentPlaceholder',
     data: 'your-data',
     pageData: 'your-page-data',
+    // Optional: base64 of the <script> tag that sets window._cf_chl_opt
+    chlOptScript: 'base64-of-script-tag',
     proxy: $proxy,
 );
 */
