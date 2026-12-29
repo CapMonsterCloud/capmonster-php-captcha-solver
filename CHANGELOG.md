@@ -3,6 +3,11 @@
 All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [2.1.4]
+
+### Added
+- Optional `chlOptScript` parameter for Cloudflare Challenge (token) requests.
+
 ## [2.1.3]
 
 ### Added
